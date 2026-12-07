@@ -8,14 +8,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="landed.css">
+<link rel="stylesheet" href="/landed/landed.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c3b32'/%3E%3Cpath d='M7 21h18' stroke='%23d98a1f' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M9 17.5 23.5 9l-2 6.5L9 17.5z' fill='white'/%3E%3C/svg%3E">
 </head>
 <body>
 
 <header class="topbar">
   <div class="container">
-    <a class="brand" href="index.html">
+    <a class="brand" href="/landed/">
       <svg viewBox="0 0 32 32" aria-hidden="true">
         <rect width="32" height="32" rx="8" fill="#0c3b32"/>
         <path d="M7 21h18" stroke="#d98a1f" stroke-width="2.4" stroke-linecap="round"/>
@@ -26,7 +26,7 @@
     <span class="spacer"></span>
     <div class="topbar-actions">
       <span class="chip" id="who" hidden></span>
-      <a class="btn btn-outline btn-sm" href="index.html">Student view</a>
+      <a class="btn btn-outline btn-sm" href="/landed/">Student view</a>
       <button class="btn btn-ghost btn-sm" type="button" id="sign-out" hidden>Sign out</button>
     </div>
   </div>
@@ -57,7 +57,7 @@
     <section id="denied" class="panel" style="max-width:520px;margin:40px auto" hidden>
       <h2>Not for this account</h2>
       <p class="muted">You are signed in, but your role is <strong id="denied-role"></strong>. Only the office can open the back office. Authentication answers “who are you?”; authorisation answers “what are you allowed to do?” — and the answer here is no.</p>
-      <a class="btn btn-primary" href="index.html">Back to my checklist</a>
+      <a class="btn btn-primary" href="/landed/">Back to my checklist</a>
     </section>
 
     <section id="office" hidden>
@@ -187,8 +187,8 @@
 <div class="toast" id="toast" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="../assets/js/supabase-config.js"></script>
-<script src="db.js"></script>
-<script src="office.js"></script>
+<script src="/assets/js/supabase-config.js"></script>
+<script src="/landed/db.js"></script>
+<script src="/landed/office.js"></script>
 </body>
 </html>
