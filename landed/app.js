@@ -236,9 +236,30 @@
     if ($("view-task").hidden === false) renderTask();
   }
 
+  // A step is either Taiwanese law, the same at every university, or this
+  // campus's own process. That split is what a second university reuses.
+  function scopeChip(scope) {
+    return scope === "national"
+      ? '<span class="chip green">' + bi("national law", "全國適用") + "</span>"
+      : '<span class="chip amber">' + bi("Fu Jen", "輔大") + "</span>";
+  }
+
   function renderPublic() {
     var rows = state.tasks.filter(function (t) { return t.status === "published"; });
     $("public-count").innerHTML = bi(rows.length + " steps", rows.length + " 個步驟");
+
+    var nat = rows.filter(function (t) { return t.scope === "national"; }).length;
+    var own = rows.length - nat;
+    $("scope-note").innerHTML =
+      "<p style=\"margin:0 0 6px\"><strong>" +
+        bi(nat + " of these " + rows.length + " steps are Taiwanese law or nationwide practice.",
+           "這 " + rows.length + " 個步驟中，有 " + nat + " 個屬於台灣法規或全國通用程序。") +
+      "</strong></p><p class=\"muted small\" style=\"margin:0\">" +
+        bi("They are identical for an international student at any university in Taiwan. Only " + own +
+           " belong to Fu Jen. A second campus reuses the national layer and writes its own " + own + ".",
+           "對任何在台就讀的國際學生而言，這些步驟完全相同；只有 " + own +
+           " 個屬於輔仁大學。其他學校可直接沿用全國層，只需自行撰寫那 " + own + " 個校內步驟。") +
+      "</p>";
     $("public-tasks").innerHTML = rows.map(function (t) {
       return '<li><div class="task" style="cursor:default">' +
         '<div class="tick" style="border-style:dashed"></div>' +
@@ -248,6 +269,7 @@
             '<span class="chip grey">' + cat(t.category) + "</span>" +
             "<span>" + bi("day " + t.due_offset_days + " after you land", "抵達後第 " + t.due_offset_days + " 天") + "</span>" +
             (t.is_legal ? '<span class="chip red">' + bi("legal deadline", "法定期限") + "</span>" : "") +
+            scopeChip(t.scope) +
             (t.requires_task ? '<span class="chip">' + bi("needs an earlier step", "需先完成其他步驟") + "</span>" : "") +
           "</div></div></div></li>";
     }).join("");
@@ -384,6 +406,7 @@
     box.innerHTML =
       '<div class="detail-head">' +
         '<span class="chip grey">' + cat(t.category) + "</span>" +
+        scopeChip(t.scope) +
         (t.is_legal ? '<span class="chip red">' + bi("legal deadline", "法定期限") + "</span>" : "") +
         (p ? '<span class="chip ' + (done ? "green" : "amber") + '">' +
           (done ? bi("done", "已完成") : bi(esc(prettyDate(p.due_date)) + " · " + dueLabel(p.due_date),

@@ -94,6 +94,14 @@
             <div class="grid grid-3">
               <div class="field"><label for="f-category">Category</label><select id="f-category"></select></div>
               <div class="field">
+                <label for="f-scope">Scope</label>
+                <select id="f-scope">
+                  <option value="national">National law — any university</option>
+                  <option value="campus">Fu Jen only</option>
+                </select>
+                <p class="help">The national steps are the ones a second university reuses unchanged.</p>
+              </div>
+              <div class="field">
                 <label for="f-offset">Due, in days after landing</label>
                 <input type="number" id="f-offset" min="0" max="365" value="7">
                 <p class="help">Saved as an offset, never as a fixed date: “15 days after entry” becomes each student's own date.</p>
@@ -113,7 +121,7 @@
           <div class="panel-head"><h2>Published steps</h2><span class="chip" id="steps-count"></span></div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Step</th><th>Category</th><th>Due</th><th>Who sees it</th><th>Last checked</th><th>Status</th><th></th></tr></thead>
+              <thead><tr><th>Step</th><th>Category</th><th>Scope</th><th>Due</th><th>Who sees it</th><th>Last checked</th><th>Status</th><th></th></tr></thead>
               <tbody id="steps-rows"></tbody>
             </table>
           </div>

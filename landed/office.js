@@ -88,13 +88,15 @@
         return "<tr>" +
           "<td><strong>" + esc(t.title_en) + "</strong><br><span class=\"muted small\">" + esc(t.title_zh) + "</span></td>" +
           "<td>" + esc(t.category) + "</td>" +
+          '<td><span class="chip ' + (t.scope === "national" ? "green" : "amber") + '">' +
+            (t.scope === "national" ? "national" : "Fu Jen") + "</span></td>" +
           "<td>day " + t.due_offset_days + (t.is_legal ? ' <span class="chip red">legal</span>' : "") +
             (t.requires_task ? "<br><span class=\"muted small\">after " + esc(t.requires_task) + "</span>" : "") + "</td>" +
           "<td class=\"small\">" + esc(audienceText(t.audience)) + "</td>" +
           "<td class=\"small\">" + day(t.verified_on) + "</td>" +
           '<td><span class="chip ' + (t.status === "published" ? "green" : "grey") + '">' + t.status + "</span></td>" +
           '<td><button class="btn btn-outline btn-sm" type="button" data-edit="' + t.id + '">Edit</button></td></tr>';
-      }).join("") || '<tr><td colspan="7"><p class="empty">No steps yet.</p></td></tr>';
+      }).join("") || '<tr><td colspan="8"><p class="empty">No steps yet.</p></td></tr>';
 
       $("steps-rows").querySelectorAll("[data-edit]").forEach(function (b) {
         b.addEventListener("click", function () { startEdit(b.getAttribute("data-edit")); });
@@ -119,6 +121,7 @@
     $("f-bring-en").value = t.bring_en || "";
     $("f-bring-zh").value = t.bring_zh || "";
     $("f-category").value = t.category;
+    $("f-scope").value = t.scope || "campus";
     $("f-offset").value = t.due_offset_days;
     $("f-status").value = t.status;
     $("f-legal").checked = Boolean(t.is_legal);
@@ -142,6 +145,7 @@
       bring_en: $("f-bring-en").value.trim() || null,
       bring_zh: $("f-bring-zh").value.trim() || null,
       category: $("f-category").value,
+      scope: $("f-scope").value,
       due_offset_days: parseInt($("f-offset").value, 10) || 0,
       status: $("f-status").value,
       is_legal: $("f-legal").checked,
