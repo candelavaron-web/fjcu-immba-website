@@ -19,8 +19,6 @@ about.html              Overview & Ranking · Our Learning Environment
 admissions.html         How to apply · Tuition & Scholarships
 curriculum.html         Courses & Requirements · Graduation
 marketplace.html        Student marketplace: browse, cart, my orders, my shop
-landed/                 Landed — the final project: the first 30 days in Taiwan
-                        (index.html student app · office.html back office)
 assets/css/styles.css   Design system: tokens, components, responsive rules
 assets/js/layout.js     Notice bar + header/nav + footer (edit the menu here, once)
 assets/js/main.js       Language switch, mobile menu, dropdowns, reveal, lightbox
