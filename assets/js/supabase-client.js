@@ -296,6 +296,14 @@
     return client.rpc("rpc_advance_order", { p_order_id: orderId, p_to: to });
   }
 
+  /* Management dashboard — every number is aggregated in the database,
+     never here. The function is security definer and refuses anybody
+     who is not an administrator, so hiding the tab is a courtesy and
+     not the protection. */
+  function dashboard(from, to) {
+    return client.rpc("rpc_dashboard", { p_from: from, p_to: to });
+  }
+
   function myPurchases(uid) {
     return client.from("orders").select("*, order_items(*)")
       .eq("buyer_id", uid)
@@ -389,6 +397,7 @@
     setSellerStatus: setSellerStatus,
     placeOrder: placeOrder,
     advanceOrder: advanceOrder,
+    dashboard: dashboard,
     myPurchases: myPurchases,
     mySales: mySales,
     allOrders: allOrders,

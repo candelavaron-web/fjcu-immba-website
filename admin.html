@@ -95,6 +95,7 @@
   <!-- Back office -->
   <section id="view-admin" hidden>
     <nav class="tabs" data-tabs>
+      <button class="tab-btn" type="button" data-tab="tab-dashboard">Dashboard</button>
       <button class="tab-btn" type="button" data-tab="tab-faculty">Faculty</button>
       <button class="tab-btn" type="button" data-tab="tab-news">Announcements</button>
       <button class="tab-btn" type="button" data-tab="tab-alumni">Alumni</button>
@@ -103,8 +104,45 @@
       <button class="tab-btn" type="button" data-tab="tab-admins" id="tab-admins-btn" hidden>Administrators</button>
     </nav>
 
+    <!-- ============ MANAGEMENT DASHBOARD ============
+         Read-only. Every figure is aggregated by rpc_dashboard() in
+         the database, which refuses anybody who is not an
+         administrator — hiding this tab is a courtesy, not the
+         protection. -->
+    <div class="tab-panel" id="tab-dashboard">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Management dashboard</h2>
+            <p class="muted mb-0">What is happening, what deserves attention, and what to do about it. Read-only: this page aggregates, it never writes.</p>
+          </div>
+          <button class="btn btn-outline btn-sm" type="button" id="dash-refresh">Refresh</button>
+        </div>
+
+        <div class="dash-range">
+          <div class="field">
+            <label for="dash-from">From</label>
+            <input type="date" id="dash-from">
+          </div>
+          <div class="field">
+            <label for="dash-to">To</label>
+            <input type="date" id="dash-to">
+          </div>
+          <div class="dash-presets">
+            <button class="btn btn-outline btn-sm" type="button" data-preset="30">Last 30 days</button>
+            <button class="btn btn-outline btn-sm" type="button" data-preset="90">Last 90 days</button>
+            <button class="btn btn-outline btn-sm" type="button" data-preset="month">This month</button>
+          </div>
+          <span class="dash-generated" id="dash-generated"></span>
+        </div>
+        <p class="form-note" id="dash-error" hidden></p>
+      </div>
+
+      <div id="dash-body"></div>
+    </div>
+
     <!-- Faculty CRUD -->
-    <div class="tab-panel" id="tab-faculty">
+    <div class="tab-panel" id="tab-faculty" hidden>
       <div class="panel">
         <div class="panel-head">
           <div>
@@ -412,5 +450,6 @@
 <script src="assets/js/data/faculty.js"></script>
 <script src="assets/js/supabase-client.js"></script>
 <script src="assets/js/admin.js"></script>
+<script src="assets/js/dashboard.js"></script>
 </body>
 </html>

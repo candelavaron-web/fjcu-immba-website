@@ -149,3 +149,68 @@ page and the converter can never drift away from it. When the rates fail,
 the official New Taiwan dollar amounts are still on screen.
 
 Demo evidence for all of this is in [`assets/evidence/`](assets/evidence/).
+
+## Management dashboard
+
+In the back office, first tab. Read-only: it aggregates, it never writes.
+Every figure is calculated by `rpc_dashboard()` in
+[`supabase/dashboard.sql`](supabase/dashboard.sql), never in the browser,
+because the rule that decides who may see platform-wide money has to live
+somewhere a browser cannot reach. The function is `security definer` and
+raises `42501` for anybody who is not an administrator — hiding the tab is
+a courtesy, not the protection.
+
+### The four KPIs
+
+| KPI | Calculation |
+|---|---|
+| Completed orders | Orders in status `completed`, counted on `completed_at` |
+| Transaction value | Sum of those orders' totals |
+| Average order value | Value ÷ completed orders; returns 0, not an error, on an empty range |
+| Platform revenue at 5% | 5% of transaction value — trade is not revenue |
+
+### The three charts
+
+| Chart | Shows | Why that one |
+|---|---|---|
+| Bar | Completed sales by product category | Compares groups; read from the order lines, because one order can hold several categories |
+| Pie | How the orders placed in the period ended up | Parts of a meaningful whole; counted on `created_at`, so the proportions describe this period's own orders |
+| Line | Transaction value per day | Change over time; empty days are kept, because a gap is information |
+
+### Decisions behind the numbers
+
+* **Date field.** Money is counted on `completed_at`. An order placed in
+  November and completed in December is December's revenue. The status mix
+  is counted on `created_at`, because it answers a different question.
+* **Time zone.** Days are Taipei days. The database stores UTC, so every
+  boundary is converted explicitly — otherwise an order placed at 9am in
+  Taipei lands on the previous day. The same bug bit the date presets in
+  the browser: `toISOString()` turned local 1 December into 30 November,
+  so the dates are formatted from local parts instead.
+* **Buckets.** Up to 92 days the line is drawn per day, which covers every
+  preset, so no point is a part-month sitting beside whole ones.
+* **Alerts ignore the filter.** Unapproved sellers, stuck orders and empty
+  listings are about now; a queue does not care which month you are looking at.
+
+### Verified
+
+Signed in as a super admin, 1–15 December read 7 completed orders,
+NT$31,090, NT$4,428 average, NT$1,555 at 5% — identical to the same query
+written out by hand against the tables. Completing one more order moved the
+count to 8 and the value by exactly that order's total. A signed-in student
+who is not an administrator gets `42501` from the function itself.
+
+Screenshots in [`assets/evidence/`](assets/evidence/).
+
+**Demo data.** The marketplace had six real orders from one day, which is
+not enough for a trend line, so 64 demo transactions were seeded across
+September to December. They are marked `buyer_note = 'seed:class14'` and
+come off with one delete:
+
+```sql
+delete from public.orders where buyer_note = 'seed:class14';
+```
+
+The buyer on them is the throwaway test account, so no classmate's name is
+attached to an order they did not place. The KPIs are still calculated from
+the tables — nothing on the page is hard-coded.
