@@ -908,3 +908,15 @@ img.avatar { object-fit: cover; }
   .live-fx-table th, .live-fx-table td { padding: 9px 8px; }
   .live-twd { font-size: .86rem; }
 }
+
+/* ---------- Photo credit under a campus image ---------- */
+/* CC BY-SA asks for the author and the licence. Small, but present. */
+.campus-figure { margin: 0; }
+.campus-figure figcaption {
+  margin-top: 8px;
+  font-size: .76rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.campus-figure figcaption a { color: inherit; text-decoration: underline; }
+.campus-figure figcaption a:hover { color: var(--blue-500); }
