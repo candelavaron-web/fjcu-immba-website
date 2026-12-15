@@ -76,9 +76,31 @@
         </ul>
         <a class="link-arrow" href="index.html#contact"><span lang="en">Plan a visit</span><span lang="zh-Hant">規劃參訪</span><span data-icon="arrow"></span></a>
       </div>
-      <div class="rounded-img ratio-4-3 reveal">
-        <!-- Placeholder photo — replace with a photo of the MD building -->
-        <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=70" alt="University campus building and lawn">
+      <div class="reveal">
+        <div class="rounded-img ratio-4-3">
+          <!-- Placeholder photo — replace with a photo of the MD building -->
+          <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=70" alt="University campus building and lawn">
+        </div>
+
+        <!-- Live data · Open-Meteo.
+             Why this API: people ask us what the weather is like before
+             they travel out to Xinzhuang for an interview or an open day.
+             Keyless, so it is called straight from the browser.
+             Refreshed every 15 minutes, the same interval at which the
+             provider updates current conditions. -->
+        <div class="live-card" style="margin-top:20px">
+          <p class="live-title">
+            <span lang="en">On campus right now</span><span lang="zh-Hant">校園即時天氣</span>
+            <span class="live-badge">
+              <span lang="en">Live</span><span lang="zh-Hant">即時</span>
+            </span>
+          </p>
+          <p class="live-sub">
+            <span lang="en">Xinzhuang, New Taipei — before you plan the trip out.</span>
+            <span lang="zh-Hant">新北市新莊區 —— 出發前先看一眼。</span>
+          </p>
+          <div data-live="weather"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -106,5 +128,6 @@
 <script src="assets/js/data/news.js"></script>
 <script src="assets/js/supabase-client.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/live.js"></script>
 </body>
 </html>

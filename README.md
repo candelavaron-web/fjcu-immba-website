@@ -112,3 +112,40 @@ source reference.
 ## Still to do
 - Faculty, imMBA Guide, Graduation and Highlights still live as sections of the
   home page rather than separate pages
+
+## External APIs
+
+Two keyless public APIs, each answering a question a visitor asks before
+they ever write to us. Neither needs a key, so both are called straight
+from the browser; nothing about a visitor is sent to either provider.
+All of it lives in one file, [`assets/js/live.js`](assets/js/live.js).
+
+| | Campus weather | Fees in your currency |
+|---|---|---|
+| **Where** | `about.html#environment` | `admissions.html#tuition` |
+| **Provider** | Open-Meteo | exchangerate-api (open endpoint) |
+| **Endpoint** | `api.open-meteo.com/v1/forecast` | `open.er-api.com/v6/latest/TWD` |
+| **Key needed** | No | No |
+| **Value sentence** | People ask what the weather is like before they travel out to Xinzhuang for an interview or an open day — now the page answers before they ask. | Every applicant is international, and nobody decides whether they can afford a master's degree in a currency they do not earn. |
+| **Refresh** | Every 15 min | Every 60 min |
+| **Why that interval** | The response itself reports `interval: 900` — the provider updates current conditions every 15 minutes, so asking more often returns the same numbers. | The provider publishes once a day and says when the next update is due; hourly is already generous. |
+
+**Why not Frankfurter.** It was the obvious choice and it is not used,
+because it serves European Central Bank reference rates and the ECB does
+not publish a New Taiwan dollar rate. Reading the documentation first
+ruled it out before a line of code was written.
+
+**Data freshness.** Each card shows the time the provider generated the
+data, how long ago we last fetched it, and how often we ask again. If the
+last successful fetch is older than twice the refresh interval, the card
+marks itself as possibly out of date rather than quietly showing an old
+number. A failed refresh keeps the last good data on screen instead of
+blanking the card.
+
+**Four states, not one.** Loading (spinner), ok, error (message plus a
+retry button), and stale. The fee figures are read from the three fee
+cards with `data-twd`, so a fee is written in exactly one place on the
+page and the converter can never drift away from it. When the rates fail,
+the official New Taiwan dollar amounts are still on screen.
+
+Demo evidence for all of this is in [`assets/evidence/`](assets/evidence/).

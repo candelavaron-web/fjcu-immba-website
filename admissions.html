@@ -78,24 +78,46 @@
           <p><span lang="en">International students choose between the preferential fee plan and the President Scholarship.</span><span lang="zh-Hant">外籍生可擇一申請優惠學雜費方案或校長獎學金。</span></p>
         </div>
         <div class="grid grid-3">
-          <div class="fee-card reveal">
+          <div class="fee-card reveal" data-twd="123000" data-plan-en="Standard" data-plan-zh="一般">
             <span class="badge gray"><span lang="en">Standard</span><span lang="zh-Hant">一般</span></span>
             <p class="amount">NT$123,000</p>
             <p class="per"><span lang="en">per semester</span><span lang="zh-Hant">每學期</span></p>
             <p><span lang="en">Tuition and miscellaneous fees for international students.</span><span lang="zh-Hant">外籍學生學雜費標準收費。</span></p>
           </div>
-          <div class="fee-card featured reveal">
+          <div class="fee-card featured reveal" data-twd="68660" data-plan-en="Preferential plan" data-plan-zh="優惠方案">
             <span class="badge gold"><span lang="en">Preferential plan</span><span lang="zh-Hant">優惠方案</span></span>
             <p class="amount">NT$68,660</p>
             <p class="per"><span lang="en">per semester</span><span lang="zh-Hant">每學期</span></p>
             <p><span lang="en">Same rate as local students, for holders of Government Scholarships or FJCU scholarships for new international master's students.</span><span lang="zh-Hant">領有政府獎學金或輔大新生獎學金者，比照本地生收費。</span></p>
           </div>
-          <div class="fee-card reveal">
+          <div class="fee-card reveal" data-twd="40600" data-plan-en="President Scholarship" data-plan-zh="校長獎學金">
             <span class="badge gold"><span lang="en">President Scholarship</span><span lang="zh-Hant">校長獎學金</span></span>
             <p class="amount">NT$40,600</p>
             <p class="per"><span lang="en">per semester, up to four semesters</span><span lang="zh-Hant">每學期，最多四學期</span></p>
             <p><span lang="en">For students with TOEFL iBT, IELTS or TOEIC results at CEFR B2 or above (valid within two years).</span><span lang="zh-Hant">英檢成績達 CEFR B2 以上（兩年內有效）者可獲頒。</span></p>
           </div>
+        </div>
+
+        <!-- Live data · exchange rates.
+             Why this API: every applicant is international, and nobody
+             decides whether they can afford a degree in a currency they
+             do not earn. The figures are read from the three fee cards
+             above, so there is only one place where a fee is written.
+             Keyless, called from the browser, refreshed hourly — the
+             provider publishes once a day, so asking more often would
+             be wasted traffic. -->
+        <div class="live-card reveal" style="margin-top:28px">
+          <p class="live-title">
+            <span lang="en">What this costs in your currency</span><span lang="zh-Hant">換算成你的幣別</span>
+            <span class="live-badge">
+              <span lang="en">Live rate</span><span lang="zh-Hant">即時匯率</span>
+            </span>
+          </p>
+          <p class="live-sub">
+            <span lang="en">Today's reference rate, so you can compare these fees with what you earn at home.</span>
+            <span lang="zh-Hant">以今日參考匯率換算，方便你與自己的所得水準比較。</span>
+          </p>
+          <div data-live="fx"></div>
         </div>
       </div>
     </div>
@@ -109,5 +131,6 @@
 <script src="assets/js/data/news.js"></script>
 <script src="assets/js/supabase-client.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/live.js"></script>
 </body>
 </html>

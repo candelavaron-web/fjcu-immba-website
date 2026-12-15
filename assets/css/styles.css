@@ -797,3 +797,114 @@ img.avatar { object-fit: cover; }
 .article-body h3 { margin-top: 1.5em; font-size: 1.08rem; }
 .article-body code { background: var(--bg-soft); padding: 2px 6px; border-radius: 4px; font-size: .9em; }
 .article-body ul { color: var(--ink-2); }
+
+/* =========================================================
+   11. Live data from external APIs
+   Four states have to be visible, not just the happy one:
+   loading, ok, error with a retry, and "this may be stale".
+   ========================================================= */
+
+.live-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  box-shadow: var(--shadow-sm);
+  padding: clamp(18px, 2.4vw, 26px);
+}
+.live-card .live-title {
+  display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  margin: 0 0 4px;
+  font-family: var(--font-serif); font-size: 1.25rem; font-weight: 600;
+}
+.live-card .live-sub { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+
+.live-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-sans); font-size: .68rem; font-weight: 700;
+  letter-spacing: .09em; text-transform: uppercase;
+  color: var(--blue-500); background: var(--blue-100);
+  padding: 3px 9px; border-radius: 999px;
+}
+.live-badge::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%;
+  background: #1f9d6b; animation: live-pulse 2.4s ease-in-out infinite;
+}
+@keyframes live-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+
+/* ---------- States ---------- */
+.live-state {
+  display: flex; align-items: center; gap: 12px;
+  min-height: 96px; color: var(--muted); font-size: .95rem;
+}
+.live-error { flex-direction: column; align-items: flex-start; gap: 10px; }
+.live-error p { margin: 0; color: var(--ink-2); }
+.live-spinner {
+  width: 18px; height: 18px; flex: none; border-radius: 50%;
+  border: 2px solid var(--line-strong); border-top-color: var(--blue-500);
+  animation: live-spin .8s linear infinite;
+}
+@keyframes live-spin { to { transform: rotate(360deg); } }
+
+.live-meta {
+  margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--line);
+  font-size: .78rem; color: var(--muted);
+}
+.live-meta.is-stale { color: #9a6b12; }
+.live-sep { opacity: .5; }
+.live-dot {
+  display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--gold-500); margin-right: 6px;
+}
+
+/* ---------- Weather ---------- */
+.live-now { display: flex; gap: clamp(18px, 3vw, 34px); align-items: center; flex-wrap: wrap; }
+.live-now-main { display: flex; align-items: center; gap: 14px; }
+.live-sky { width: 46px; height: 46px; color: var(--blue-500); flex: none; }
+.live-temp {
+  margin: 0; font-family: var(--font-serif); font-size: clamp(2.3rem, 6vw, 3rem);
+  font-weight: 600; line-height: 1; letter-spacing: -.02em;
+}
+.live-sky-label { margin: 0; color: var(--ink-2); font-weight: 500; }
+.live-unit { font-size: .45em; font-weight: 500; color: var(--muted); margin-left: 2px; }
+
+.live-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 12px 18px; margin: 0; flex: 1 1 260px;
+}
+.live-cell dt {
+  font-size: .7rem; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--muted); font-weight: 600;
+}
+.live-cell dd {
+  margin: 2px 0 0; font-size: 1.12rem; font-weight: 600; color: var(--ink);
+}
+.live-cell .live-unit { font-size: .62em; }
+
+/* ---------- Fees in your currency ---------- */
+.live-fx-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.live-fx-head label { font-weight: 600; font-size: .92rem; }
+.live-select {
+  font: inherit; font-size: .95rem; padding: 8px 12px;
+  border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
+  background: var(--bg); color: var(--ink); min-width: 190px;
+}
+.live-select:focus-visible { outline: 2px solid var(--blue-500); outline-offset: 2px; }
+
+.live-fx-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.live-fx-table th, .live-fx-table td { text-align: left; padding: 10px 12px; }
+.live-fx-table thead th {
+  font-size: .7rem; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--muted); border-bottom: 1px solid var(--line);
+}
+.live-fx-table tbody tr + tr th,
+.live-fx-table tbody tr + tr td { border-top: 1px solid var(--line); }
+.live-fx-table tbody th { font-weight: 600; }
+.live-twd { color: var(--muted); white-space: nowrap; }
+.live-converted { font-weight: 700; color: var(--navy-800); white-space: nowrap; }
+.live-converted-head { text-align: left; }
+.live-note { margin: 14px 0 0; font-size: .82rem; color: var(--muted); }
+
+@media (max-width: 560px) {
+  .live-fx-table th, .live-fx-table td { padding: 9px 8px; }
+  .live-twd { font-size: .86rem; }
+}
